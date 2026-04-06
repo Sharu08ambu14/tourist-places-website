@@ -1,0 +1,1076 @@
+/* ================================
+   GLOBAL RESET & VARIABLES
+================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ff9800;
+  --primary-dark: #e68900;
+  --secondary-bg: #ffd7b0;
+  --text-dark: #2b2b2b;
+  --text-light: #666;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 25px;
+
+  --shadow-sm: 0 6px 16px rgba(0,0,0,0.08);
+  --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
+  --shadow-lg: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* ================================
+   BASE STYLES
+================================ */
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.65;
+  background: #fff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+section {
+  padding: 80px 8%;
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero {
+  position: relative;
+  height: 90vh;
+  background: url('https://static.vecteezy.com/system/resources/previews/038/985/215/non_2x/ai-generated-bright-skyline-reflects-on-water-illuminating-city-life-generated-by-ai-free-photo.jpg')
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+/* ================================
+   TYPOGRAPHY
+================================ */
+
+.section-title {
+  font-size: clamp(26px, 4vw, 36px);
+  margin-bottom: 50px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ================================
+   CARD GRID
+================================ */
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-body {
+  padding: 22px;
+}
+
+.price {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ================================
+   ABOUT SECTION
+================================ */
+
+.about {
+  max-width: 1250px;
+  margin: 80px auto;
+  padding: 60px;
+  background: linear-gradient(135deg, #ffd7b0, #ffb36a);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  box-shadow: var(--shadow-sm);
+
+}
+
+.about img {
+  width: 260px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.stats h2 {
+  color: var(--primary);
+  font-size: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+}
+
+
+.about img,
+.offer img,
+.place-hero img {
+  transition: transform 0.4s ease;
+}
+
+.about img:hover,
+.offer img:hover,
+.place-hero img:hover {
+  transform: scale(1.05);
+}
+
+
+
+.nav-links a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+
+
+.about,
+.offer,
+.booking {
+  transition: transform 0.3s ease;
+}
+
+.about:hover,
+.offer:hover,
+.booking:hover {
+  transform: translateY(-4px);
+}
+
+
+
+
+/* ================================
+   OFFER SECTION
+================================ */
+
+.offer {
+  background: linear-gradient(135deg, #ffd7b0, #ffb36a);
+  padding: 60px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  box-shadow: var(--shadow-sm);
+}
+
+.offer img {
+  max-width: 320px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  justify-self: center;
+}
+
+.offer p {
+  max-width: 620px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ================================
+   BOOKING FORM
+================================ */
+
+.booking {
+  background: linear-gradient(135deg, #ffd7b0, #ffb36a);
+  padding: 60px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.booking form {
+  background: rgba(255,255,255,0.8);
+  padding: 32px;
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.booking input,
+.booking select {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* ================================
+   TESTIMONIALS
+================================ */
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.testimonial {
+  padding: 32px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+  background: #2b2b2b;
+  color: #fff;
+  padding: 70px 8% 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+footer li,
+footer p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  section {
+    padding: 60px 6%;
+  }
+
+  .about,
+  .offer,
+  .booking {
+    flex-direction: column;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: #ff9800;
+}
+
+.login {
+  border: 1px solid white;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+
+
+
+
+.signup {
+  background: #111110;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: white;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+
+.modal:target {
+  display: flex;
+}
+
+.modal-content {
+  background: #fff;
+  width: 360px;
+  padding: 30px;
+  border-radius: 16px;
+  position: relative;
+  animation: popup 0.3s ease;
+}
+
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 22px;
+  text-decoration: none;
+  color: #999;
+}
+
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.signup-form label {
+  font-size: 13px;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.signup-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.signup-btn {
+  width: 100%;
+}
+
+.or {
+  text-align: center;
+  margin: 15px 0;
+  font-size: 13px;
+  color: #999;
+}
+
+.google-btn {
+  width: 100%;
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 10px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+
+
+
+
+.login-form label {
+  font-size: 13px;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.forgot {
+  text-align: right;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.forgot a {
+  color: #d9ec7a;
+  text-decoration: none;
+}
+
+.login-btn {
+  width: 100%;
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+
+
+/* FORGOT PASSWORD MODAL */
+.forgot-modal {
+  width: 360px;
+  text-align: center;
+}
+
+.forgot-icon {
+  width: 50px;
+  height: 50px;
+  background: #ffe3c4;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.forgot-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.forgot-form label {
+  font-size: 13px;
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.forgot-form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.back-login {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.back-login a {
+  color: #ff9800;
+  text-decoration: none;
+}
+
+
+
+
+/* CHECK EMAIL MODAL */
+.check-email-modal {
+  width: 360px;
+  text-align: center;
+}
+
+.email-icon {
+  width: 50px;
+  height: 50px;
+  background: #ffe3c4;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.email-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.resend {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.resend a {
+  color: #ff9800;
+  text-decoration: none;
+}
+
+
+
+
+
+.set-password-modal {
+  width: 360px;
+  text-align: center;
+}
+
+.lock-icon {
+  width: 50px;
+  height: 50px;
+  background: #ffe3c4;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.set-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.set-form label {
+  font-size: 13px;
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.set-form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+}
+
+
+
+
+.reset-success-modal {
+  width: 360px;
+  text-align: center;
+}
+
+.success-icon {
+  width: 50px;
+  height: 50px;
+  background: #ffe3c4;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff9800;
+  font-size: 22px;
+}
+
+.success-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+
+
+
+
+
+
+.error-modal {
+  width: 360px;
+  text-align: center;
+}
+
+.error-icon {
+  width: 50px;
+  height: 50px;
+  background: #ffe3c4;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.error-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+
+
+
+
+
+
+
+.contact-modal {
+  width: 600px;
+}
+
+.contact-sub {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact-info p {
+  background: #ffe3c4;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 80px;
+}
+
+@media (max-width: 700px) {
+  .contact-modal {
+    width: 90%;
+  }
+
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+.light-nav {
+  position: static;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);/*about*/
+}
+
+.dark-links a {
+  color: #333;
+}
+
+.about-hero {
+  background: url("images/office.jpg") center/cover no-repeat;
+  height: 60vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.about-hero h1 {
+  font-size: 48px;
+}
+
+.about-page {
+  padding: 80px 8%;
+}
+
+.about-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+  align-items: center;
+}
+
+.about-block img {
+  width: 100%;
+  border-radius: 18px;
+}
+
+.about-block.reverse {
+  direction: rtl;
+}
+
+.about-block.reverse div {
+  direction: ltr;
+}
+
+.about-stats {
+  padding: 60px 8%;
+}
+
+@media (max-width: 900px) {
+  .about-block {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* ===============================
+   Language Dropdown
+   =============================== */
+
+.lang-dropdown {
+  position: relative;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  background: white;
+  list-style: none;
+  padding: 8px 0;
+  border-radius: 8px;
+  min-width: 160px;
+  display: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+
+.lang-menu li a {
+  display: block;
+  padding: 10px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.lang-menu li a:hover {
+  background: #ff9800;
+  color: white;
+}
+
+.lang-dropdown:hover .lang-menu {
+  display: block;
+}
+
+
+/* ================================
+   TOURIST PLACE – MNC LEVEL DESIGN
+================================ */
+
+/* HERO IMAGE */
+.place-hero {
+  position: relative;
+  height: 60vh;
+  overflow: hidden;
+}
+
+.place-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 8%;
+  color: #fff;
+}
+
+.hero-overlay h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.hero-overlay p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* CONTENT AREA */
+.place-container {
+  padding: 80px 8%;
+  background: #f7f7f7;
+}
+
+.place-card {
+  max-width: 900px;
+  margin: -120px auto 0;
+  background: #fff;
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+}
+
+.place-card h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.place-card p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* INFO GRID */
+.info-grid {
+  margin: 30px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
+
+.info-grid div {
+  background: #fafafa;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.info-grid strong {
+  display: block;
+  font-size: 14px;
+  color: #ff9800;
+  margin-bottom: 5px;
+}
+
+/* BUTTONS */
+.nav-buttons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  padding: 12px 28px;
+  background: #ff9800;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: #e68900;
+}
+
+.btn.outline {
+  background: transparent;
+  color: #ff9800;
+  border: 2px solid #ff9800;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-overlay h1 {
+    font-size: 34px;
+  }
+
+  .place-card {
+    padding: 30px;
+    margin-top: -80px;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+
+
+
+
